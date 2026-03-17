@@ -1,0 +1,12 @@
+:host {
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--background-color-primary);
+  padding: 4px 8px;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--border-color-hover);
+  }
+}

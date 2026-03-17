@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+}
+
+.zoom-container {
+  position: relative;
+  margin: auto;
+  width: calc(var(--scale-factor) * var(--page-width));
+  user-select: none;
+  text-align: center;
+}
+
+.page {
+  margin: auto;
+  width: 100%;
+
+  & + & {
+    margin-top: 24px;
+  }
+}
+
+.image {
+  display: block;
+  transform-origin: 0 0;
+  transition: transform 0.15s ease-in-out;
+  margin: auto;
+  width: 100%;
+}
+
+.note {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  cursor: move;
+}

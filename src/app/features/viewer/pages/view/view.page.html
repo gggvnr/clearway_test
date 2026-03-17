@@ -1,0 +1,20 @@
+@if (fileLoadingState() === LoadingState.loaded) {
+  <app-viewer-header
+    [titleText]="titleText()"
+    [zoom]="zoomValue()"
+    [zoomInDisabled]="zoomInDisabled()"
+    [zoomOutDisabled]="zoomOutDisabled()"
+    (zoomIn)="zoomIn()"
+    (zoomOut)="zoomOut()"
+    (save)="save()"
+  />
+
+  <app-viewer-body
+    [file]="file()!"
+    [notes]="notes()"
+    [zoom]="zoomValue()"
+    (createNote)="createNote($event)"
+    (updateNote)="updateNote($event)"
+    (deleteNote)="deleteNote($event)"
+  />
+}

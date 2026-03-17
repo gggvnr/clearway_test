@@ -1,0 +1,47 @@
+<div
+  #zoomContainer
+  class="zoom-container"
+  [style.--scale-factor]="zoom()"
+  [style.--page-width.px]="pageWidth()"
+>
+  @for (page of file().pages; track page.number) {
+    <div
+      class="page"
+      [attr.data-page-number]="page.number"
+    >
+      <img
+        class="image"
+        [src]="page.imageUrl"
+        [alt]="page.number"
+        (load)="handlePageLoad($event)"
+      />
+    </div>
+  }
+
+  @for (note of notes() | keyvalue; track note.key) {
+    <app-viewer-note
+      class="note"
+      [style.left]="
+        getPositionProp(getProperDraggingNote(note.key)?.x ?? note.value.x)
+      "
+      [style.top]="
+        getPositionProp(getProperDraggingNote(note.key)?.y ?? note.value.y)
+      "
+      [attr.data-note-id]="note.key"
+      [content]="note.value.content"
+      (deleteNote)="this.deleteNote.emit(note.value)"
+    />
+  }
+
+  @if (createdNote()) {
+    <app-viewer-note
+      class="note"
+      mode="edit"
+      [style.left]="getPositionProp(createdNote()!.x)"
+      [style.top]="getPositionProp(createdNote()!.y)"
+      [attr.data-note-id]="NEW_NOTE_KEY"
+      (submitNote)="submitNote($event)"
+      (deleteNote)="this.createdNote.set(null)"
+    />
+  }
+</div>

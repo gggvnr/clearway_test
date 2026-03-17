@@ -1,0 +1,33 @@
+<button
+  appButton
+  type="button"
+  class="remove-btn"
+  (click)="delete()"
+>
+  x
+</button>
+
+@if (mode() === ViewerNoteMode.idle) {
+  {{ content() }}
+}
+
+@if (mode() === ViewerNoteMode.edit) {
+  <form
+    class="form"
+    (submit)="submit($event)"
+  >
+    <input
+      #inputRef
+      class="field"
+      name="content"
+      type="text"
+      [(ngModel)]="value"
+    />
+    <button
+      appButton
+      type="submit"
+    >
+      Add
+    </button>
+  </form>
+}

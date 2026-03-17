@@ -1,0 +1,35 @@
+<h1 class="title">{{ titleText() }}</h1>
+
+<div class="actions">
+  <div class="zoom">
+    <div class="zoom__value">{{ (zoom() ?? 0) * 100 }} %</div>
+
+    <button
+      appButton
+      type="button"
+      class="zoom__btn"
+      [disabled]="zoomOutDisabled()"
+      (click)="zoomOut.emit()"
+    >
+      -
+    </button>
+    <button
+      appButton
+      type="button"
+      class="zoom__btn"
+      [disabled]="zoomInDisabled()"
+      (click)="zoomIn.emit()"
+    >
+      +
+    </button>
+  </div>
+
+  <button
+    appButton
+    type="button"
+    class="save-btn"
+    (click)="save.emit()"
+  >
+    Save
+  </button>
+</div>

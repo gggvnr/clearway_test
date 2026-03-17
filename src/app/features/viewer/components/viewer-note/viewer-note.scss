@@ -1,0 +1,26 @@
+:host {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
+.form {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+}
+
+.field {
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--background-color-primary);
+  padding: 4px 8px;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    border-color: var(--border-color-hover);
+  }
+}
